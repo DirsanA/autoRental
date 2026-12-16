@@ -16,6 +16,10 @@ import type { Auth } from "./config/auth.js";
 export function createApp(auth: Auth) {
   const app = express();
 
+  // Respect X-Forwarded-* headers from reverse proxies (Render, Railway, Nginx)
+  // so rate limiting and secure cookies use the real client IP and HTTPS protocol.
+  app.set("trust proxy", 1);
+
   // --- Security ---
   app.use(helmet());
   app.use(generalLimiter);
@@ -23,7 +27,7 @@ export function createApp(auth: Auth) {
   // --- CORS ---
   app.use(
     cors({
-      origin: ENV.FRONTEND_URL,
+      origin: ENV.FRONTEND_ORIGINS,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
       credentials: true,
     }),

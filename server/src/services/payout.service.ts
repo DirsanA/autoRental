@@ -7,6 +7,7 @@ import { walletService } from "./wallet.service.js";
 import { chapaService } from "./chapa.service.js";
 import { userPersistenceService } from "./user.persistence.service.js";
 import { ApiError } from "../utils/ApiError.js";
+import { ENV } from "../config/env.js";
 import type {
   CreatePayoutInput,
   PayoutDecisionInput,
@@ -145,7 +146,7 @@ export class PayoutService {
 
     try {
       const returnPath = this.resolveReturnPath(owner, user?.accountType, input.metadata);
-      const returnUrl = `http://localhost:3000${returnPath}`;
+      const returnUrl = `${ENV.FRONTEND_URL}${returnPath}`;
 
       const chapaResult = await chapaService.initializeTransaction({
         amount: input.amount.toFixed(2),

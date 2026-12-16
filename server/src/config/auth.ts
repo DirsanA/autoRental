@@ -17,6 +17,12 @@ export function createAuth() {
   // Uses the active Mongo connection so better-auth and Mongoose share the same database.
   const db = client.db();
 
+  const isProduction = ENV.NODE_ENV === "production";
+  const isHttpsBackend = ENV.BETTER_AUTH_URL.startsWith("https://");
+  const isCrossOrigin = ENV.FRONTEND_ORIGINS.some(
+    (origin) => origin !== ENV.BETTER_AUTH_URL,
+  );
+
   const auth = betterAuth({
     basePath: "/api/auth",
     secret: ENV.BETTER_AUTH_SECRET,
@@ -132,7 +138,20 @@ export function createAuth() {
       },
     },
 
-    trustedOrigins: [ENV.FRONTEND_URL],
+    trustedOrigins: Array.from(
+      new Set([...ENV.FRONTEND_ORIGINS, ENV.BETTER_AUTH_URL]),
+    ),
+    advanced: {
+      useSecureCookies: isProduction && isHttpsBackend,
+      ...(isProduction && isHttpsBackend && isCrossOrigin
+        ? {
+            defaultCookieAttributes: {
+              sameSite: "none",
+              secure: true,
+            },
+          }
+        : {}),
+    },
     plugins: [bearer()],
   });
 

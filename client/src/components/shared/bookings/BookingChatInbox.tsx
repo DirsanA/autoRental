@@ -212,7 +212,10 @@ export function BookingChatInbox({ userType, fetchBookings }: BookingChatInboxPr
                     ? {
                         name: selectedBooking.customerName || selectedBooking.renter?.name || "Renter",
                         role: "RENTER",
-                        avatar: selectedBooking.renter?.profilePicture || selectedBooking.renter?.avatarUrl,
+                        avatar:
+                          selectedBooking.renter?.profilePicture ||
+                          selectedBooking.renter?.avatarUrl ||
+                          undefined,
                       }
                     : {
                         name: selectedBooking.vehicle?.host?.name || selectedBooking.company?.name || "Host",
@@ -221,7 +224,8 @@ export function BookingChatInbox({ userType, fetchBookings }: BookingChatInboxPr
                           selectedBooking.company?.logoUrl ||
                           selectedBooking.company?.profilePicture ||
                           selectedBooking.vehicle?.host?.profilePicture ||
-                          selectedBooking.vehicle?.host?.avatarUrl,
+                          selectedBooking.vehicle?.host?.avatarUrl ||
+                          undefined,
                       }
                 }
               />

@@ -297,7 +297,7 @@ export async function fetchPeerHostVehicleById(id: string) {
         cache: "no-store",
       });
     } catch {
-      throw new Error("Could not reach backend API at http://localhost:5000");
+      throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
     }
 
     if (response.status === 404) {
@@ -336,7 +336,7 @@ export async function fetchVehicleAvailability(
         cache: "no-store",
       });
     } catch {
-      throw new Error("Could not reach backend API at http://localhost:5000");
+      throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
     }
 
     if (!response.ok) {
@@ -374,7 +374,7 @@ export async function updatePeerHostVehicleAvailability(
       body: JSON.stringify({ status }),
     });
   } catch {
-    throw new Error("Could not reach backend API at http://localhost:5000");
+    throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
   }
 
   if (!response.ok) {
@@ -431,7 +431,7 @@ export async function updatePeerHostVehicleById(
       body: JSON.stringify(updates),
     });
   } catch {
-    throw new Error("Could not reach backend API at http://localhost:5000");
+    throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
   }
 
   if (!response.ok) {

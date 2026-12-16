@@ -256,11 +256,15 @@ export function LandingFeatures() {
     const loadCars = async () => {
       try {
         const preferredEndpoint = normalizeVehiclesEndpoint(API_BASE_URL);
-        const fallbackEndpoint =
-          "http://localhost:5000/api/vehicles/marketplace";
-        const endpoints = Array.from(
-          new Set([preferredEndpoint, fallbackEndpoint]),
-        );
+        const endpoints =
+          process.env.NODE_ENV !== "production"
+            ? Array.from(
+                new Set([
+                  preferredEndpoint,
+                  "http://localhost:5000/api/vehicles/marketplace",
+                ]),
+              )
+            : [preferredEndpoint];
 
         let allCars: ApiVehicle[] = [];
         for (const endpoint of endpoints) {

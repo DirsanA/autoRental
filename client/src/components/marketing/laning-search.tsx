@@ -43,8 +43,15 @@ export function LandingSearch() {
     const fetchMostBooked = async () => {
       try {
         const endpoint = normalizeEndpoint(API_BASE_URL);
-        const fallback = "http://localhost:5000/api/vehicles/most-booked";
-        const endpoints = Array.from(new Set([endpoint, fallback]));
+        const endpoints =
+          process.env.NODE_ENV !== "production"
+            ? Array.from(
+                new Set([
+                  endpoint,
+                  "http://localhost:5000/api/vehicles/most-booked",
+                ]),
+              )
+            : [endpoint];
 
         let fetched: MostBookedVehicle[] = [];
 

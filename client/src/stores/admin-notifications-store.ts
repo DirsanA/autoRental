@@ -76,7 +76,7 @@ export const useAdminNotificationsStore = create<AdminNotificationsState>()(
             page: currentPage,
             limit: 20,
             category: categoryFilter !== "all" ? categoryFilter : undefined,
-            isRead: readFilter,
+            isRead: readFilter ?? undefined,
           });
 
           set(

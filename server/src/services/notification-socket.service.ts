@@ -18,7 +18,7 @@ export class NotificationSocketService {
 
     this.io = new SocketIOServer(httpServer, {
       cors: {
-        origin: ENV.FRONTEND_URL,
+        origin: ENV.FRONTEND_ORIGINS,
         credentials: true,
       },
       // Use WebSocket first, fallback to HTTP long-polling

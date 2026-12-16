@@ -6,11 +6,14 @@ import { ENV } from "./env.js";
  * Uses SMTP settings from environment variables.
  */
 export function createTransport() {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  const host = ENV.EMAIL_HOST;
+  const port = ENV.EMAIL_PORT;
+  const user = ENV.EMAIL_USER;
+  const pass = ENV.EMAIL_PASSWORD;
 
   // Falls back to a local no-op transport when SMTP credentials are not configured.
   // For testing: if vars aren't provided, use Ethereal (mock SMTP for local dev)
-  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS) {
+  if (!host || !port || !user || !pass) {
     if (ENV.NODE_ENV === "production") {
       console.warn("⚠️ SMTP credentials missing in production environment!");
     }
@@ -25,13 +28,14 @@ export function createTransport() {
     });
   }
 
+  const parsedPort = parseInt(port, 10);
   return nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: parseInt(SMTP_PORT, 10),
-    secure: parseInt(SMTP_PORT, 10) === 465, // true for 465, false for others
+    host,
+    port: parsedPort,
+    secure: parsedPort === 465, // true for 465, false for others
     auth: {
-      user: SMTP_USER,
-      pass: SMTP_PASS,
+      user,
+      pass,
     },
   });
 }

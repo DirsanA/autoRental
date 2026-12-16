@@ -158,7 +158,7 @@ export async function submitCompanyVehicle(
       }),
     });
   } catch {
-    throw new Error("Could not reach backend API at http://localhost:5000");
+    throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
   }
 
   const result = (await response.json().catch(() => null)) as
@@ -206,7 +206,7 @@ export async function fetchCompanyVehicleById(id: string): Promise<CompanyVehicl
         },
       });
     } catch {
-      throw new Error("Could not reach backend API at http://localhost:5000");
+      throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
     }
 
     if (response.status === 404) return null;
@@ -241,7 +241,7 @@ export async function fetchCompanyVehicles(): Promise<CompanyVehicle[]> {
         },
       });
     } catch {
-      throw new Error("Could not reach backend API at http://localhost:5000");
+      throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
     }
 
     if (!response.ok) {
@@ -283,7 +283,7 @@ export async function updateCompanyVehicleById(
       body: JSON.stringify(updates),
     });
   } catch {
-    throw new Error("Could not reach backend API at http://localhost:5000");
+    throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
   }
 
   if (!response.ok) {
@@ -318,7 +318,7 @@ export async function deleteCompanyVehicleById(id: string): Promise<void> {
       },
     });
   } catch {
-    throw new Error("Could not reach backend API at http://localhost:5000");
+    throw new Error(`Could not reach backend API at ${API_BASE_URL}`);
   }
 
   if (!response.ok) {

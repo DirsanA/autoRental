@@ -36,7 +36,7 @@ import { AdminDashboardPageSkeleton } from "@/components/system-admin/sysadmin-p
 
 type TooltipDatum = {
   name?: string;
-  dataKey?: string;
+  dataKey?: string | number;
   value?: unknown;
 };
 
